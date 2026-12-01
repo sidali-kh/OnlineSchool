@@ -13,6 +13,13 @@ use App\Http\Controllers\CourseController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
+// Lightweight endpoint used by the keep-alive cron (.github/workflows/keep-alive.yml)
+// so pinging the app does not query the database.
+Route::get('/ping', fn () => response()->json(['status' => 'ok']))->name('ping');
+
+Route::get('/about', fn () => Inertia::render('About'))->name('about');
+Route::get('/contact', fn () => Inertia::render('Contact'))->name('contact');
+
 Route::get('/register', [HomeController::class, 'showRegisterForm']);
 Route::post('/register', [HomeController::class, 'register']);
 Route::get('/login', [HomeController::class, 'showLoginForm'])->name('login');

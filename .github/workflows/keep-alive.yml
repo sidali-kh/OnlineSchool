@@ -1,0 +1,44 @@
+name: Keep Render app awake
+
+# Render free web services spin down after ~15 minutes without traffic.
+# This scheduled workflow sends a GET request to /ping every 14 minutes
+# so the service never reaches that idle timeout.
+on:
+  schedule:
+    # Runs at minutes 0, 14, 28, 42 and 56 of every hour, so the gap
+    # between two pings never exceeds 14 minutes.
+    - cron: "*/14 * * * *"
+  workflow_dispatch: # allows running it manually from the Actions tab
+
+concurrency:
+  group: keep-alive
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check APP_URL is configured
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+        run: |
+          if [ -z "$APP_URL" ]; then
+            echo "::error::APP_URL repository variable is not set. Add it under Settings -> Secrets and variables -> Actions -> Variables, e.g. https://your-app.onrender.com"
+            exit 1
+          fi
+
+      - name: Ping /ping
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+        run: |
+          # --max-time 120 covers a Render cold start (~50s) plus the app booting.
+          # --retry handles a ping that lands while the instance is still waking up.
+          curl --silent --show-error --fail \
+            --max-time 120 \
+            --retry 3 \
+            --retry-delay 15 \
+            --retry-all-errors \
+            "${APP_URL%/}/ping"
+          echo "Ping succeeded."

@@ -73,7 +73,7 @@ export default function Layout({ children }) {
                   className="flex items-center space-x-2 focus:outline-none"
                 >
                   <img
-                    src={auth.user.user_image ? `/storage/${auth.user.user_image}` : "https://picsum.photos/500/500"}
+                    src={auth.user.user_image ? `/storage/${auth.user.user_image}` : "/images/placeholders/default-avatar.svg"}
                     alt="Profile"
                     className="w-8 h-8 rounded-full border border-gray-300"
                   />
@@ -123,7 +123,7 @@ export default function Layout({ children }) {
 
             <div className="text-center">
               <img
-                src={auth.user.user_image ? `/storage/${auth.user.user_image}` : "https://picsum.photos/500/500"}
+                src={auth.user.user_image ? `/storage/${auth.user.user_image}` : "/images/placeholders/default-avatar.svg"}
                 alt="Profile"
                 className="w-24 h-24 rounded-full mx-auto border-2 border-gray-300"
               />

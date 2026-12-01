@@ -58,7 +58,7 @@ export default function CourseDetail({
           {/* Course Header */}
           <h2 className="text-3xl font-semibold text-center mb-6">{course.title}</h2>
           <img
-            src={course.thumbnail ? `/storage/${course.thumbnail}` : "https://picsum.photos/700/700"}
+            src={course.thumbnail ? `/storage/${course.thumbnail}` : "/images/placeholders/default-course.svg"}
             alt={course.title}
             className="w-full h-80 object-cover rounded-lg"
           />
@@ -75,7 +75,7 @@ export default function CourseDetail({
             <h3 className="text-xl font-bold">Instructor</h3>
             <div className="flex items-center mt-2">
               <img
-                src={instructor.user_image ? `/storage/${instructor.user_image}` : "https://picsum.photos/700/700"}
+                src={instructor.user_image ? `/storage/${instructor.user_image}` : "/images/placeholders/default-avatar.svg"}
                 alt={instructor.first_name}
                 className="w-16 h-16 rounded-full border"
               />
@@ -184,7 +184,7 @@ export default function CourseDetail({
                 recommendedCourses.map((recCourse) => (
                   <div key={recCourse.course_id} className="p-4 border rounded-lg">
                     <img
-                      src={recCourse.thumbnail || "https://picsum.photos/700/400"}
+                      src={recCourse.thumbnail || "/images/placeholders/default-course.svg"}
                       alt={recCourse.title}
                       className="w-full h-32 object-cover rounded"
                     />

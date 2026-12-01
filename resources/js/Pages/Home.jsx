@@ -151,7 +151,7 @@ export default function Home({ courses, reviews }) {
                   <img
                     src={course.thumbnail
                       ? `/storage/${course.thumbnail}` // Ensure this path is correct
-                      : "https://picsum.photos/700/700"}
+                      : "/images/placeholders/default-course.svg"} // Placeholder image
                     alt={course.title}
                     className="w-full h-40 object-cover rounded"
                   />

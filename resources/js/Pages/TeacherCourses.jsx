@@ -35,7 +35,7 @@ export default function TeacherCourses({ courses }) {
                                 src={
                                     course.thumbnail
                                         ? `/storage/${course.thumbnail}`
-                                        : "https://picsum.photos/700/700"
+                                        : "/images/placeholders/default-course.svg"
                                 }
                                 alt={course.title}
                                 className="w-full h-40 object-cover rounded"
